@@ -1,0 +1,12 @@
+- Accept a reviewed UTF-8 Markdown status report and require its project, reporting period, timezone, generation time, data cutoff, and source links to be present.
+- Follow [`./instructions/create-status-report.agent.md`](./instructions/create-status-report.agent.md) for report content and constraints; do not invent missing status, risk, scope, or metric details while publishing.
+- Require an explicitly configured Confluence site, target page ID, approved authentication method, and update policy; do not guess a destination or create a page unless requested.
+- Retrieve credentials from an organization-approved secret store and never include them in commands, logs, page content, or the completion summary.
+- Confirm the target page and the report's sharing scope are approved for the intended audience before writing; obtain human approval before stakeholder-facing publication.
+- Read the current page and its version before updating; preserve content outside the explicitly managed status section, and replace the whole page only when that policy is explicitly approved.
+- Convert Markdown to the body representation required by the configured Confluence API or client; preserve headings, bullets, Jira links, and report text without adding unsupported claims.
+- Update the existing page using its supported version or concurrency control; on a conflict, stop and re-read the page before deciding how to proceed rather than overwriting newer edits.
+- Make repeated runs for the same project and reporting period replace or update the managed status section instead of adding duplicate copies.
+- Read the page back after the update and verify its destination, reporting period, and rendered status content before reporting success.
+- Return a concise Markdown result with the page title and link, reporting period, update time or version, and verification status; surface failures explicitly and never report success when the write or verification fails.
+- Do not publish automatically until the destination, access rules, and approval flow are confirmed; do not include assignee names or internal issue details unless sharing them is approved.

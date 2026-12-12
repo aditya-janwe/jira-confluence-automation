@@ -1,0 +1,14 @@
+- Read Jira settings through `JiraConfig.from_env()` using `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`, and `JIRA_PROJECT_KEY`; never pass credentials as command-line arguments or write them to logs, reports, or examples.
+- Require `JIRA_BASE_URL` to be an HTTPS Jira site root without credentials, path, query, or fragment, and validate the uppercase project key before using it in JQL.
+- Accept reporting dates in `YYYY-MM-DD` format with the start on or before the end, a non-empty timezone label, and an optional Markdown output path.
+- Request issues with the Jira Cloud REST API v3 `search/jql` endpoint, project-scoped JQL, and only the configured fields: summary, issue type, status, assignee, created, updated, resolution date, and labels.
+- Follow `nextPageToken` until Jira returns no next token; reject malformed or repeated tokens instead of silently truncating results.
+- Validate each response as a JSON object containing an `issues` list of objects; surface HTTP, connection, decoding, JSON, and shape errors rather than returning an empty success result.
+- Reuse `fetch_project_issues()` for retrieval and return its issue records as a list of Jira JSON objects; do not duplicate authentication or pagination logic.
+- Keep retrieval read-only and limited to the configured project; do not create, edit, or transition Jira issues.
+- The current fetcher retrieves every issue in the project and does not filter by reporting dates, team, or sprint; disclose this limitation and do not describe the results as period-filtered.
+- Render report text as UTF-8 Markdown and follow [`./create-status-report.agent.md`](./create-status-report.agent.md) for weekly report sections and writing constraints.
+- When formatting individual issues, use one Markdown bullet per issue in the form `- [ISSUE-KEY](JIRA_BASE_URL/browse/ISSUE-KEY): summary — status`; include optional type or assignee only when present and approved for the audience, and never invent missing values.
+- Include the project, reporting period, generation time, and Jira data cutoff in report output; label unconfigured classifications or metrics as unavailable instead of inferring them.
+- The current `render_report()` accepts an issue count, not issue records; do not claim the report contains issue-level details unless the renderer is updated to consume them.
+- Write to standard output unless an output path is supplied; report file-write failures explicitly and never publish stakeholder-facing content without the required human review.
