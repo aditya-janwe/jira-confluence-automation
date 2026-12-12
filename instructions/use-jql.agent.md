@@ -1,0 +1,7 @@
+- Use `tools/jql.py` when a user wants a command-line JQL string built from its supported project, status, assignee, and date filters; do not use it to execute Jira searches.
+- Follow [`./use-jira-safely.agent.md`](./use-jira-safely.agent.md) for project scope and Jira query safety.
+- Run the script from the repository root with `python tools\jql.py`; `--project` is required and must be an uppercase Jira project key.
+- Add `--status` and/or `--assignee` to filter by exact values; quote values with spaces in the shell, and pass literal values rather than JQL fragments.
+- Add `--created-after`, `--created-before`, `--updated-after`, and/or `--updated-before` with `YYYY-MM-DD` dates; each supplied boundary is inclusive, and start dates cannot be later than their matching end dates.
+- Use `python tools\jql.py --project DEMO --status "In Progress" --assignee "Ada Lovelace" --created-after 2026-01-01 --created-before 2026-01-31` as an example; the script prints the query to standard output.
+- Explain that the script only constructs a project-scoped query; it does not contact Jira or verify site-specific status or assignee mappings, and invalid input is reported by the command-line parser.

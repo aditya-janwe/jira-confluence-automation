@@ -1,0 +1,5 @@
+- Use `tools/velocity.py` when a user wants sprint velocity calculated from supplied story point values; do not use it to retrieve Jira data or infer which issues count as completed.
+- Pass one or more completed issue story-point values from the same sprint as positional arguments; integer and decimal values are supported.
+- Run the script from the repository root with `python tools\velocity.py`; for example, `python tools\velocity.py 3 5.5 8`.
+- Include only values that belong in the requested sprint's completed-work total; the script adds the supplied values and does not determine sprint membership or completion status.
+- Explain that values must be finite and non-negative, and that the script prints `Sprint velocity: <total> story points` to standard output.
