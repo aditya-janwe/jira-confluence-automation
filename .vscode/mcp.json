@@ -1,8 +1,0 @@
-{ 
-  "servers": { 
-    "echo-windows": { 
-      "command": "python",
-      "args": ["./mcp-echo/mcp-echo.ps1"]
-    }  
-  }  
-}

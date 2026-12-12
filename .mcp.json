@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "echo-windows": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["./mcp-echo/mcp-echo.py"]
+    },
+    "jira": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
+    },
+    "github": { 
+      "type": "http", 
+      "url": "https://api.githubcopilot.com/mcp/"
+    }  
+  }  
+}
