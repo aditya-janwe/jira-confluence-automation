@@ -10,19 +10,19 @@ Tasks are ordered within each phase. Complete the specification decisions in Set
 - [x] Review the project specification and record the requirements that remain TBD. — custom skill
 - [x] Add a read-only Jira Cloud issue client configured through environment variables, including paginated project issue retrieval. — custom skill
 - [x] Add an initial Markdown draft renderer with all six requested report sections and explicit notices for unconfigured rules. — custom skill
-- [ ] Confirm the Jira Cloud site URL, project key, and organization-approved authentication method and required least-privilege permissions. — MCP
-- [ ] Confirm how the eight team members are represented in Jira, how membership is maintained, and whether reports may show individual names or only team-level summaries. — MCP
-- [ ] Decide the report's scope boundary: whole project, team, board, sprint, release, or configured issue/epic set; document the inclusion and exclusion rules. — custom skill
-- [ ] Decide the reporting period convention (calendar week or sprint dates), week boundaries, timezone, and cutoff time. — custom skill
-- [ ] Define completed-work status and date rules, including eligible issue types and treatment of reopened, cancelled, and unresolved issues. — custom skill
-- [ ] Define which issues count as work in progress and whether backlog, unassigned, or out-of-sprint work is included. — custom skill
-- [ ] Choose Jira signals for risks and blockers, their severity/aging thresholds, and behavior when a signal or its history is unavailable. — custom skill
-- [ ] Define the scope-change boundary and which additions, removals, and field changes count as material. — custom skill
-- [ ] Select sprint/capacity metrics, sprint selection rules, estimate field, and handling of unestimated work and carryover. — custom skill
-- [ ] Confirm output format and destination, draft/review/approval flow, and whether automatic publication is allowed; keep publication disabled until approved. — custom skill
-- [ ] Confirm deployment/hosting platform, daily and weekly run times, retention, audit logging, and company data-handling constraints. — custom skill
-- [ ] Record the confirmed decisions in configuration documentation and identify any decisions that remain intentionally unset. — custom skill
-- [ ] Define a versioned configuration schema for project/team scope, period, status/date mappings, risk signals, metrics, and output settings; reject invalid or incomplete configurations with actionable errors. — custom skill
+- [ ] Confirm the Jira Cloud site URL, project key, and organization-approved authentication method and required least-privilege permissions. (#1) — MCP
+- [ ] Confirm how the eight team members are represented in Jira, how membership is maintained, and whether reports may show individual names or only team-level summaries. (#2) — MCP
+- [ ] Decide the report's scope boundary: whole project, team, board, sprint, release, or configured issue/epic set; document the inclusion and exclusion rules. (#3) — custom skill
+- [ ] Decide the reporting period convention (calendar week or sprint dates), week boundaries, timezone, and cutoff time. (#4) — custom skill
+- [ ] Define completed-work status and date rules, including eligible issue types and treatment of reopened, cancelled, and unresolved issues. (#5) — custom skill
+- [ ] Define which issues count as work in progress and whether backlog, unassigned, or out-of-sprint work is included. (#6) — custom skill
+- [ ] Choose Jira signals for risks and blockers, their severity/aging thresholds, and behavior when a signal or its history is unavailable. (#7) — custom skill
+- [ ] Define the scope-change boundary and which additions, removals, and field changes count as material. (#8) — custom skill
+- [ ] Select sprint/capacity metrics, sprint selection rules, estimate field, and handling of unestimated work and carryover. (#9) — custom skill
+- [ ] Confirm output format and destination, draft/review/approval flow, and whether automatic publication is allowed; keep publication disabled until approved. (#10) — custom skill
+- [ ] Confirm deployment/hosting platform, daily and weekly run times, retention, audit logging, and company data-handling constraints. (#11) — custom skill
+- [ ] Record the confirmed decisions in configuration documentation and identify any decisions that remain intentionally unset. (#12) — custom skill
+- [ ] Define a versioned configuration schema for project/team scope, period, status/date mappings, risk signals, metrics, and output settings; reject invalid or incomplete configurations with actionable errors. (#13) — custom skill
 
 ## Core Features
 
