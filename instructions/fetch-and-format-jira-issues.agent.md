@@ -5,6 +5,7 @@
 - Follow `nextPageToken` until Jira returns no next token; reject malformed or repeated tokens instead of silently truncating results.
 - Validate each response as a JSON object containing an `issues` list of objects; surface HTTP, connection, decoding, JSON, and shape errors rather than returning an empty success result.
 - Reuse `fetch_project_issues()` for retrieval and return its issue records as a list of Jira JSON objects; do not duplicate authentication or pagination logic.
+- For a standalone JSON export, invoke `python tools/fetch_jira_issues.py --project-key <KEY> --output <PATH>`; it reads `JIRA_BASE_URL`, `JIRA_EMAIL`, and `JIRA_API_TOKEN` from the environment and does not log credentials.
 - The current fetcher retrieves every issue in the project and does not filter by reporting dates, team, or sprint; disclose this limitation and do not describe the results as period-filtered.
 - Render report text as UTF-8 Markdown and follow [`./create-status-report.agent.md`](./create-status-report.agent.md) for weekly report sections and writing constraints.
 - When formatting individual issues, use one Markdown bullet per issue in the form `- [ISSUE-KEY](JIRA_BASE_URL/browse/ISSUE-KEY): summary — status`; include optional type or assignee only when present and approved for the audience, and never invent missing values.

@@ -63,6 +63,8 @@ First state the scope boundary used—for example, the sprint commitment, releas
 
 Use only agreed team-level measures with reliable inputs. For each measure, identify its scope and definition (for example, estimate field, sprint, and data cutoff). Clearly mark unavailable or unconfigured metrics as N/A and explain why. Do not compare individuals or infer performance from issue counts.
 
+For snapshot-based metrics, run `python tools/sprint_metrics.py --snapshot <PATH> --done-statuses <STATUS[,STATUS...]>`; set `--estimate-field` to the configured estimate field when it differs from `story_points`. Provide a snapshot already scoped to the intended team and sprint because the tool aggregates every record without filtering or individual breakdown. It reports estimate-dependent metrics as unavailable when the field is absent and does not infer completion statuses.
+
 ### Data Notes
 
 Record the reporting window, timezone, data cutoff, most recent daily refresh result, and material limitations. Mention missing fields, permission gaps, incomplete change history, or any other issue that could affect the report’s conclusions.

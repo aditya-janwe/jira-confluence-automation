@@ -4,3 +4,6 @@ tests/__pycache__/test_weekly_report.cpython-315.pyc
 weekly_report/__pycache__/__init__.cpython-315.pyc
 weekly_report/__pycache__/jira.cpython-315.pyc
 weekly_report/__pycache__/render.cpython-315.pyc
+tools/__pycache__/fetch_jira_issues.cpython-315.pyc
+tools/__pycache__/sprint_metrics.cpython-315.pyc
+tests/__pycache__/test_sprint_metrics.cpython-315.pyc

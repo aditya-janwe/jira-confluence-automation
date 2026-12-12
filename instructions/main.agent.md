@@ -19,3 +19,9 @@ Each entry below is an instruction file with a one-line description. Optional su
   + Keywords: update Confluence, publish project status, Confluence status page
 - [`./instructions/generate-jql-for-reporting.agent.md`](./generate-jql-for-reporting.agent.md) — Generate scoped JQL for common project reporting needs.
   + Keywords: generate JQL, Jira query, reporting query, JQL filters
+- [`./instructions/calculate-compound-interest.agent.md`](./calculate-compound-interest.agent.md) — Calculate compound interest and present the result.
+  + Keywords: compound interest, compound_interest.py, compound interest calculation
+- [`./instructions/use-fetch_jira_issues.agent.md`](./use-fetch_jira_issues.agent.md) — Safely run the read-only Jira issue snapshot fetcher.
+  + Keywords: fetch Jira issues, Jira snapshot, Jira refresh, use fetch_jira_issues
+- [`./instructions/use-sprint_metrics.agent.md`](./use-sprint_metrics.agent.md) — Calculate approved team-level sprint metrics from a refreshed snapshot.
+  + Keywords: sprint metrics, team capacity, estimate field, use sprint_metrics

@@ -1,0 +1,5 @@
+- Use `tools/compound_interest.py` when a request needs the final compound amount and interest earned from a principal, annual rate, compounding frequency, and duration.
+- Run `python tools/compound_interest.py <principal> <annual_rate_percent> <compounds_per_year> <years>`, passing the four positional arguments in that order.
+- Pass the annual rate as a percentage, such as `7.34` for 7.34%, and express fractional durations as decimal years.
+- Present both output values, labeled as the final amount and interest earned, retaining two-decimal currency formatting.
+- For example, run `python tools/compound_interest.py 15847 7.34 12 8.583333333333333333333333333` for 8 years and 7 months; report `$29,697.95` as the final amount and `$13,850.95` as the interest earned.
