@@ -1,0 +1,5 @@
+- Use read-only Jira access and operations; never create, edit, or transition issues.
+- Restrict searches and retrievals to explicitly configured project(s); include other projects only when the requester explicitly asks.
+- Request only needed fields and use field, status, and custom-field meanings confirmed for the Jira site; identify unresolved mappings instead of guessing.
+- Keep credentials in an approved secret store and never include them in JQL, output, reports, logs, or examples.
+- Do not present unchecked queries as site-validated or failed/incomplete retrievals as zero results; label uncertainty and surface errors.

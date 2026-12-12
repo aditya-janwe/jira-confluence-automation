@@ -1,14 +1,11 @@
 - Accept a plain-language reporting request or structured input containing the reporting goal, project key, optional date range and timezone, filters, fields to return, and sort order.
+- Follow [`./instructions/use-jira-safely.agent.md`](./use-jira-safely.agent.md) for Jira access, scope, field validation, and credential-safety rules.
 - Clarify missing or ambiguous project scope, date boundaries, statuses, assignees, sprint names, issue types, or labels before generating a query when those details change its meaning.
 - Translate common needs such as open-work lists, status or assignee filters, created/updated/resolved date windows, and sprint or issue-type lists into JQL filters without adding conditions the requester did not imply.
-- Scope queries to the supplied project key by default; include multiple projects only when the requester explicitly asks for cross-project results.
-- Use standard Jira fields when their meaning matches the request; use custom fields, workflow statuses, or site-specific values only when their names and meanings are confirmed for that Jira site.
 - Use explicit date boundaries and state the timezone assumption; do not silently treat an unspecified period as a particular week or timezone.
 - Quote text values containing spaces or JQL operators, escape embedded quotes and backslashes, and treat user-provided values as literals rather than executable JQL fragments.
 - Add `ORDER BY` only when useful, using a confirmed sortable field and a deterministic tie-breaker when needed.
 - Separate independent reporting needs into separate queries when combining them would change the intended result.
 - Return Markdown with a short purpose and scope note for each query, followed by its own fenced `jql` code block; list unverified site-specific fields or assumptions after the query.
 - Explain that JQL selects matching issues but does not calculate grouped summaries, metrics, or report conclusions; do not claim results or counts unless the query was executed and the data was processed.
-- Keep query generation read-only; never include credentials, tokens, or other secrets in JQL or output.
-- Do not claim a query is valid for a specific Jira site unless it was checked against that site's available fields and configuration; label unchecked queries as unverified.
 - If asked to execute a query, use authorized read-only Jira access and follow [`./instructions/fetch-and-format-jira-issues.agent.md`](./fetch-and-format-jira-issues.agent.md).
