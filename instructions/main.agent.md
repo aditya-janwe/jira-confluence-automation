@@ -29,3 +29,5 @@ Each entry below is an instruction file with a one-line description. Optional su
   + Keywords: fetch Jira issues, Jira snapshot, Jira refresh, use fetch_jira_issues
 - [`./instructions/use-sprint_metrics.agent.md`](./use-sprint_metrics.agent.md) — Calculate approved team-level sprint metrics from a refreshed snapshot.
   + Keywords: sprint metrics, team capacity, estimate field, use sprint_metrics
+- [`./instructions/validate-instructions.agent.md`](./validate-instructions.agent.md) — Audit instruction files for Single Responsibility Principle compliance and catalog integrity.
+  + Keywords: validate instructions, audit instructions, instruction SRP, instruction catalog
