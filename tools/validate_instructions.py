@@ -202,9 +202,15 @@ def main(argv: list[str] | None = None) -> int:
         "--instructions",
         help="instructions directory (default: <workspace>/instructions)",
     )
-    parser.add_argument(
+    output_options = parser.add_mutually_exclusive_group()
+    output_options.add_argument(
         "--output",
         help="write the Markdown report to this path instead of standard output",
+    )
+    output_options.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="validate and print the report without writing a report file",
     )
     parser.add_argument(
         "--fail-on-findings",

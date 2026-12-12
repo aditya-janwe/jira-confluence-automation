@@ -15,6 +15,7 @@
 - Use `approach2` for a one-time, high-quality audit of a complete instruction set.
 - Use `approach3` for repeatable validation, batch processing, or automated checking across many files.
 - Run `python tools\validate_instructions.py --workspace .` from the repository root for a repeatable Approach 3 batch audit.
+- Use `--dry-run` to print the audit without writing a report file; it cannot be combined with `--output`.
 - Use `--output <PATH>` to save a Markdown report or `--fail-on-findings` to return a failing exit code for missing or structurally invalid instruction artifacts.
 - Report results as concise Markdown:
   + Include overall status: Pass, Needs Review, or Needs Refactoring.

@@ -1,3 +1,5 @@
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -73,6 +75,27 @@ class ValidateInstructionsTests(unittest.TestCase):
             self.assertEqual(exit_code, 1)
             self.assertTrue(report.exists())
             self.assertIn("Instruction SRP Validation Report", report.read_text(encoding="utf-8"))
+
+    def test_dry_run_prints_report_without_creating_report_file(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            workspace = Path(temp_dir)
+            instructions = workspace / "instructions"
+            instructions.mkdir()
+            (instructions / "main.agent.md").write_text("# Instructions Catalog\n", encoding="utf-8")
+            output = io.StringIO()
+
+            with contextlib.redirect_stdout(output):
+                exit_code = main(
+                    [
+                        "--workspace",
+                        str(workspace),
+                        "--dry-run",
+                    ]
+                )
+
+            self.assertEqual(exit_code, 0)
+            self.assertIn("Overall status: **Pass**", output.getvalue())
+            self.assertFalse((workspace / "validation-report.md").exists())
 
     def test_render_report_lists_each_processed_file(self):
         with tempfile.TemporaryDirectory() as temp_dir:
