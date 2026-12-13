@@ -62,6 +62,30 @@ test('readiness endpoint confirms the isolated database connection', async () =>
   });
 });
 
+test('readiness endpoint returns a safe error when the database is unavailable', async () => {
+  const originalQuery = pool.query;
+  pool.query = async () => {
+    throw new Error('sensitive database connection detail');
+  };
+
+  try {
+    const response = await fetch(`${baseUrl}/api/v1/health/ready`);
+    const body = await response.text();
+
+    assert.equal(response.status, 503);
+    assert.deepEqual(JSON.parse(body), {
+      error: {
+        code: 'DATABASE_UNAVAILABLE',
+        message: 'The database is not available.',
+        details: [],
+      },
+    });
+    assert.doesNotMatch(body, /sensitive database connection detail/);
+  } finally {
+    pool.query = originalQuery;
+  }
+});
+
 test('unknown routes use the common JSON error shape', async () => {
   const response = await fetch(`${baseUrl}/api/v1/unknown`);
   const body = await response.json();

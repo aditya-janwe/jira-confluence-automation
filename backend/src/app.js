@@ -19,7 +19,7 @@ app.use((_request, response) => {
 });
 
 /** @type {import('express').ErrorRequestHandler} */
-const handleApiError = (error, _request, response, next) => {
+export const handleApiError = (error, _request, response, next) => {
   if (response.headersSent) {
     next(error);
     return;
