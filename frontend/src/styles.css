@@ -247,6 +247,72 @@ button:focus-visible {
   background: #d28a65;
 }
 
+.backend-status-error {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+
+.request-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #687b7e;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.service-status-loading {
+  padding: 7px 10px;
+  border: 1px solid #e1e9e5;
+  border-radius: 20px;
+  background: #f4f7f6;
+}
+
+.loading-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #cbd9d1;
+  border-top-color: #397c60;
+  border-radius: 50%;
+  animation: spin 750ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.request-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #96593f;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.request-error.backend-retry {
+  max-width: 290px;
+}
+
+.request-retry {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border: 1px solid #efd6c9;
+  border-radius: 5px;
+  color: #8c4f35;
+  background: #fffaf7;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.request-retry:hover {
+  background: #fff0e8;
+}
+
 .main-content {
   width: 100%;
   max-width: 1330px;

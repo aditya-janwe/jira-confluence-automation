@@ -1,14 +1,24 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { after, before, test } from 'node:test';
-import { app } from '../../src/app.js';
+import { createTestDatabase } from './helpers/database-fixture.js';
+
+const testDatabase = await createTestDatabase();
+process.env.DATABASE_URL = testDatabase.connectionString;
+const [{ app, pool }, { runMigrations }] = await Promise.all([
+  import('../../src/app.js'),
+  import('../../src/persistence/migration-runner.js'),
+]);
 
 /** @type {import('node:http').Server | undefined} */
 let server;
 /** @type {string} */
 let baseUrl;
+/** @type {string[]} */
+let appliedMigrations = [];
 
 before(async () => {
+  appliedMigrations = await runMigrations(pool);
   server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
 
@@ -20,10 +30,18 @@ before(async () => {
 });
 
 after(async () => {
-  if (server?.listening) {
-    const closed = once(server, 'close');
-    server.close();
-    await closed;
+  try {
+    if (server?.listening) {
+      const closed = once(server, 'close');
+      server.close();
+      await closed;
+    }
+  } finally {
+    try {
+      await pool.end();
+    } finally {
+      await testDatabase.dispose();
+    }
   }
 });
 
@@ -32,6 +50,16 @@ test('health endpoint reports process readiness', async () => {
 
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { status: 'ok' });
+});
+
+test('readiness endpoint confirms the isolated database connection', async () => {
+  const response = await fetch(`${baseUrl}/api/v1/health/ready`);
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    status: 'ready',
+    database: 'connected',
+  });
 });
 
 test('unknown routes use the common JSON error shape', async () => {
@@ -53,6 +81,19 @@ test('malformed JSON returns a safe client error', async () => {
 
   assert.equal(response.status, 400);
   assert.equal(body.error.code, 'INVALID_JSON');
-  assert.equal(body.error.details.length, 0);
+  assert.deepEqual(body.error.details, []);
   assert.equal(JSON.stringify(body).includes('SyntaxError'), false);
+});
+
+test('migration startup applies and records the baseline migration', async () => {
+  assert.ok(appliedMigrations.includes('0001-create-schema-migrations.sql'));
+  const { rows } = await pool.query(
+    'SELECT migration_id FROM public.schema_migrations WHERE migration_id = $1',
+    ['0001-create-schema-migrations.sql'],
+  );
+  assert.equal(rows.length, 1);
+});
+
+test('migration reruns do not reapply recorded migrations', async () => {
+  assert.deepEqual(await runMigrations(pool), []);
 });
