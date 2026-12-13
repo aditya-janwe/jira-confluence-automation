@@ -1,4 +1,9 @@
 .env
+.env.*
+!.env.example
+node_modules/
+coverage/
+/frontend/dist/
 .venv/
 tests/__pycache__/test_weekly_report.cpython-315.pyc
 weekly_report/__pycache__/__init__.cpython-315.pyc
